@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Web Projects</title>
+<style>
+    *{margin:0; padding:0; box-sizing:border-box; font-family: 'Times New Roman', Times, serif;}
+    body{
+        background: linear-gradient(135deg, #2c2cf9, #6a5acd);
+        color: white;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        min-height:100vh;
+        padding: 50px 20px;
+    }
+    h1{
+        font-size: 40px;
+        color: #befc03;
+        font-style: italic;
+        margin-bottom: 40px;
+        text-align: center;
+    }
+
+    .project-buttons{
+        display:flex;
+        gap:20px;
+        margin-bottom: 40px;
+    }
+    .project-buttons button{
+        padding:10px 25px;
+        font-size:18px;
+        border:none;
+        border-radius:10px;
+        cursor:pointer;
+        background-color:black;
+        color:white;
+        transition:0.3s;
+    }
+    .project-buttons button:hover{
+        background-color:#befc03;
+        color:black;
+    }
+
+    .project-content{
+        background: rgba(0,0,0,0.7);
+        padding:20px;
+        border-radius:15px;
+        width:350px;
+        text-align:center;
+        display:none; /* hide by default */
+    }
+
+    /* Calculator styling */
+    .calculator{display:flex; flex-direction:column; gap:10px;}
+    .calculator input{
+        padding:10px;
+        font-size:18px;
+        border-radius:8px;
+        border:none;
+        text-align:right;
+    }
+    .calculator button{
+        padding:10px;
+        font-size:18px;
+        margin:2px;
+        border-radius:8px;
+        border:none;
+        cursor:pointer;
+        background-color:#befc03;
+        color:black;
+        transition:0.2s;
+    }
+    .calculator button:hover{background-color:white;}
+
+    /* IQ Test styling */
+    .iq-question{margin-bottom:15px;}
+    .iq-options button{
+        display:block;
+        width:100%;
+        padding:10px;
+        margin:5px 0;
+        border:none;
+        border-radius:8px;
+        background-color:#befc03;
+        color:black;
+        cursor:pointer;
+        transition:0.2s;
+    }
+    .iq-options button:hover{background-color:white;}
+    .iq-score{margin-top:15px; font-size:18px; color:#befc03;}
+</style>
+</head>
+<body>
+
+<h1>Smart Web Projects 🚀</h1>
+
+<div class="project-buttons">
+    <button onclick="showProject('calculator')">Project 1: Calculator</button>
+    <button onclick="showProject('iqtest')">Project 2: IQ Test Game</button>
+</div>
+
+<!-- Calculator Project -->
+<div id="calculator" class="project-content">
+    <h2>Calculator</h2>
+    <p>A simple web calculator built with HTML, CSS & JS.</p>
+    <div class="calculator">
+        <input type="text" id="calc-display" placeholder="0" disabled>
+        <div>
+            <button onclick="appendNumber('7')">7</button>
+            <button onclick="appendNumber('8')">8</button>
+            <button onclick="appendNumber('9')">9</button>
+            <button onclick="appendOperator('/')">/</button>
+        </div>
+        <div>
+            <button onclick="appendNumber('4')">4</button>
+            <button onclick="appendNumber('5')">5</button>
+            <button onclick="appendNumber('6')">6</button>
+            <button onclick="appendOperator('*')">*</button>
+        </div>
+        <div>
+            <button onclick="appendNumber('1')">1</button>
+            <button onclick="appendNumber('2')">2</button>
+            <button onclick="appendNumber('3')">3</button>
+            <button onclick="appendOperator('-')">-</button>
+        </div>
+        <div>
+            <button onclick="appendNumber('0')">0</button>
+            <button onclick="appendNumber('.')">.</button>
+            <button onclick="calculate()">=</button>
+            <button onclick="appendOperator('+')">+</button>
+        </div>
+        <div>
+            <button onclick="clearDisplay()" style="width:100%">Clear</button>
+        </div>
+    </div>
+</div>
+
+<!-- IQ Test Game Project -->
+<div id="iqtest" class="project-content">
+    <h2>IQ Test Game</h2>
+    <p>Answer questions and check your IQ score!</p>
+    <div class="iq-game">
+        <div class="iq-question" id="iq-question"></div>
+        <div class="iq-options" id="iq-options"></div>
+        <div class="iq-score" id="iq-score"></div>
+    </div>
+</div>
+
+<script>
+// ===== Show selected project =====
+function showProject(id){
+    document.getElementById('calculator').style.display = 'none';
+    document.getElementById('iqtest').style.display = 'none';
+    document.getElementById(id).style.display = 'block';
+
+    // If IQ Test clicked, show first question
+    if(id === 'iqtest'){
+        currentQuestion = 0;
+        score = 0;
+        showIQQuestion();
+    }
+}
+
+// ===== Calculator Logic =====
+let display = document.getElementById('calc-display');
+function appendNumber(num){display.value += num;}
+function appendOperator(op){display.value += op;}
+function calculate(){try{display.value = eval(display.value);}catch{display.value="Error";}}
+function clearDisplay(){display.value = '';}
+
+// ===== IQ Test Logic =====
+const questions = [
+    {q:"What is 5 + 3?", options:["6","7","8","9"], answer:"8"},
+    {q:"Which number comes next: 2,4,6,?", options:["7","8","9","10"], answer:"8"},
+    {q:"Find the odd one out: Dog, Cat, Car, Lion", options:["Dog","Cat","Car","Lion"], answer:"Car"},
+    {q:"If all Bloops are Razzies and all Razzies are Lazzies, are all Bloops definitely Lazzies?", options:["Yes","No","Cannot say","Maybe"], answer:"Yes"},
+    {q:"Which shape has 4 equal sides?", options:["Rectangle","Square","Circle","Triangle"], answer:"Square"}
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function showIQQuestion(){
+    if(currentQuestion >= questions.length){
+        document.getElementById('iq-question').textContent = "Quiz Completed!";
+        document.getElementById('iq-options').innerHTML = '';
+        document.getElementById('iq-score').textContent = "Your Score: " + score + "/" + questions.length;
+        return;
+    }
+    let q = questions[currentQuestion];
+    document.getElementById('iq-question').textContent = q.q;
+    let optionsDiv = document.getElementById('iq-options');
+    optionsDiv.innerHTML = '';
+    q.options.forEach(option => {
+        let btn = document.createElement('button');
+        btn.textContent = option;
+        btn.onclick = () => checkAnswer(option);
+        optionsDiv.appendChild(btn);
+    });
+    document.getElementById('iq-score').textContent = "Score: " + score;
+}
+
+function checkAnswer(selected){
+    if(selected === questions[currentQuestion].answer) score++;
+    currentQuestion++;
+    showIQQuestion();
+}
+
+// Nothing shows initially
+</script>
+</body>
+</html>

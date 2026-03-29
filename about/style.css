@@ -1,0 +1,357 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #0f0f0f;
+    color: #fff;
+}
+
+header {
+    width: 100%;
+    padding: 25px 8%;
+    border-bottom: 1px solid #1a1a2e;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #3baeff;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 400;
+    transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #3baeff;
+}
+
+/* About Section */
+
+.about-section {
+    padding: 80px 8%;
+    min-height: calc(100vh - 80px);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.about-section h1 {
+    font-size: 52px;
+    font-weight: 700;
+    color: #3baeff;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 50px;
+    align-items: start;
+}
+
+.about-text h2 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #3baeff;
+    margin-top: 35px;
+    margin-bottom: 15px;
+}
+
+.about-text h2:first-child {
+    margin-top: 0;
+}
+
+.about-text p {
+    color: #ccc;
+    line-height: 1.8;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.about-list {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 25px 0;
+}
+
+.about-list li {
+    color: #ccc;
+    padding: 12px 0;
+    padding-left: 30px;
+    position: relative;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.about-list li:before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: #3baeff;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.about-stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #3baeff 0%, #1d6dbd 100%);
+    padding: 30px 25px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(59, 174, 255, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 32px rgba(59, 174, 255, 0.25);
+}
+
+.stat-card h3 {
+    font-size: 40px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.stat-card p {
+    color: #e0e0e0;
+    font-size: 14px;
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Contact Section */
+
+.contact {
+    background: #1a1a2e;
+    padding: 40px;
+    border-radius: 10px;
+    margin: 80px 8%;
+    box-shadow: 0 6px 18px rgba(40, 40, 80, 0.1);
+}
+
+.contact h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #3baeff;
+    margin-bottom: 20px;
+}
+
+.contact p {
+    color: #ccc;
+    line-height: 1.8;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.contact a {
+    color: #3baeff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.contact a:hover {
+    text-decoration: underline;
+    color: #5fbfff;
+}
+
+/* Footer */
+
+.site-footer {
+    text-align: center;
+    padding: 30px 8%;
+    color: #6b7280;
+    border-top: 1px solid #1a1a2e;
+    margin-top: 40px;
+}
+
+.site-footer small {
+    font-size: 14px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 1024px) {
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .about-section h1 {
+        font-size: 40px;
+    }
+
+    .about-text h2 {
+        font-size: 24px;
+    }
+
+    .stat-card h3 {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 20px 5%;
+    }
+
+    .nav-links {
+        gap: 20px;
+        font-size: 14px;
+    }
+
+    .about-section {
+        padding: 60px 5%;
+    }
+
+    .about-section h1 {
+        font-size: 32px;
+        margin-bottom: 40px;
+    }
+
+    .about-text h2 {
+        font-size: 20px;
+        margin-top: 25px;
+    }
+
+    .about-text p {
+        font-size: 15px;
+    }
+    .stat-card {
+        padding: 25px 20px;
+    }
+
+    .stat-card h3 {
+        font-size: 28px;
+    }
+
+    .stat-card p {
+        font-size: 13px;
+    }
+
+    .contact {
+        margin: 60px 5%;
+        padding: 30px;
+    }
+
+    .contact h2 {
+        font-size: 24px;
+    }
+
+    .contact p {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 15px 4%;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .about-section {
+        padding: 40px 4%;
+    }
+
+    .about-section h1 {
+        font-size: 26px;
+        margin-bottom: 30px;
+    }
+
+    .about-text h2 {
+        font-size: 18px;
+        margin-top: 20px;
+    }
+
+    .about-text p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .about-list li {
+        font-size: 13px;
+        padding: 8px 0;
+        padding-left: 22px;
+    }
+
+    .stat-card {
+        padding: 20px 15px;
+    }
+
+    .stat-card h3 {
+        font-size: 24px;
+    }
+
+    .stat-card p {
+        font-size: 12px;
+    }
+
+    .contact {
+        margin: 40px 4%;
+        padding: 20px;
+    }
+
+    .contact h2 {
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+
+    .contact p {
+        font-size: 14px;
+    }
+
+    .site-footer {
+        padding: 20px 4%;
+    }
+
+    .site-footer small {
+        font-size: 12px;
+    }
+}
